@@ -9,6 +9,7 @@ import (
 
 func SearchBar(w http.ResponseWriter, r *http.Request) {
 	search := strings.ToLower(r.FormValue("search"))
+	// fmt.Println(search)
 
 	// mi := r.FormValue("min")
 	// ma := r.FormValue("max")
@@ -41,6 +42,7 @@ func SearchBar(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var NewArt []Artist
+
 	found := map[int]bool{}
 	for _, artist := range artist {
 		if strings.Contains(strings.ToLower(artist.Name), search) {
@@ -59,6 +61,7 @@ func SearchBar(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 	}
+
 	for _, artist := range artist {
 		if strings.Contains(fmt.Sprintf("%v", artist.CreationDate), search) {
 			if !found[artist.ID] {
@@ -67,6 +70,7 @@ func SearchBar(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 	}
+
 	for _, artist := range artist {
 		if strings.Contains(strings.ToLower(artist.FirstAlbum), search) {
 			if !found[artist.ID] {
@@ -80,7 +84,7 @@ func SearchBar(w http.ResponseWriter, r *http.Request) {
 		for _, location := range locations {
 			for _, loc := range location.Locations {
 				if strings.Contains(strings.ToLower(loc), search) {
-					if !found[artist.ID] {
+					if artist.ID == location.ID && !found[artist.ID] {
 						NewArt = append(NewArt, artist)
 						found[artist.ID] = true
 					}
@@ -95,7 +99,7 @@ func SearchBar(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-
+	fmt.Println(len(NewArt))
 
 	tmpl, err := template.ParseFiles("templates/search-bar.html")
 	if err != nil {

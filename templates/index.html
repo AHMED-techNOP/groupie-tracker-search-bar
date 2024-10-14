@@ -12,17 +12,29 @@
     <h1>A R T I S T S</h1>
     <form action="/searchBar" method="get">
      <div class="search">
-        <input  type="search" placeholder="search..." name="search" size=60px >
+        <!-- <input  type="search" placeholder="search..." name="search" size=60px > -->
+        <input list="artist" name="search" size="60px" >
+        <datalist id="artist">
+            {{range .}}
+          <option value="{{.Name}}">
+            {{range .Members}}
+            <option value="{{.}}">
+                {{end}}
+                <option value="{{.CreationDate}}">
+                    <option value="{{.FirstAlbum}}">
+        {{end}}
+        </datalist>
         <button type="submit" > Submit </button>
-        <label for="min" style="color: aliceblue;"> Min Carrer Starting Year:</label>
-        <input type="number" id="min" name="min" >
-        <label for="max" style="color: aliceblue;"> Max Carrer Starting Year:</label>
-        <input type="number" id="max" name="max" >
-        <button type="submit" > Submit </button>
-     </div>
     </form>
+        <!-- <label for="min" style="color: aliceblue;"> Min Carrer Starting Year:</label>
+        <input type="number" id="min" name="min"  min="0" max="2024">
+        <label for="max" style="color: aliceblue;"> Max Carrer Starting Year:</label>
+        <input type="number" id="max" name="max"  min="0" max="2024">
+        <button type="submit" > Submit </button> -->
+     </div>
+   
     <div class="artist-container">
-        {{range .Artists}}
+        {{range .}}
             <div class="artist-card">
                 <a href="/Artist/{{.ID}}">
                     <img src="{{.Image}}" alt="{{.Name}}" >
