@@ -3,7 +3,6 @@ package groupie
 import (
 	"fmt"
 	"net/http"
-	"strconv"
 	"strings"
 	"text/template"
 )
@@ -11,21 +10,21 @@ import (
 func SearchBar(w http.ResponseWriter, r *http.Request) {
 	search := strings.ToLower(r.FormValue("search"))
 
-	mi := r.FormValue("min")
-	ma := r.FormValue("max")
+	// mi := r.FormValue("min")
+	// ma := r.FormValue("max")
 
-	min, err := strconv.Atoi(mi)
-	if err != nil {
-		w.WriteHeader(http.StatusBadRequest)
-		http.ServeFile(w, r, "Error/400.html")
-		return
-	}
-	max, err := strconv.Atoi(ma)
-	if err != nil {
-		w.WriteHeader(http.StatusBadRequest)
-		http.ServeFile(w, r, "Error/400.html")
-		return
-	}
+	// min, err := strconv.Atoi(mi)
+	// if err != nil {
+	// 	w.WriteHeader(http.StatusBadRequest)
+	// 	http.ServeFile(w, r, "Error/400.html")
+	// 	return
+	// }
+	// max, err := strconv.Atoi(ma)
+	// if err != nil {
+	// 	w.WriteHeader(http.StatusBadRequest)
+	// 	http.ServeFile(w, r, "Error/400.html")
+	// 	return
+	// }
 
 	artist, err := FetchArtists()
 	if err != nil {
@@ -90,9 +89,11 @@ func SearchBar(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	
-
-
+	if len(NewArt) == 0 {
+		w.WriteHeader(http.StatusNotFound)
+		http.ServeFile(w, r, "Error/404.html")
+		return
+	}
 
 
 

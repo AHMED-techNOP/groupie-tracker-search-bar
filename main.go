@@ -11,7 +11,7 @@ import (
 func main() {
 	http.HandleFunc("/", x.HomeHandler)               // Main page showing images
 	http.HandleFunc("/Artist/{id}", x.ArtistDetailHandler) // Artist detail page
-	http.HandleFunc("/searchBar/{id}", x.SearchBar)
+	http.HandleFunc("/searchBar", x.SearchBar)
 
 	// http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("./static"))))
 	http.HandleFunc("/static/", x.StaticHandle)
