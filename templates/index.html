@@ -13,7 +13,7 @@
     <form action="/searchBar" method="get">
      <div class="search">
         <!-- <input  type="search" placeholder="search..." name="search" size=60px > -->
-        <input list="artist" name="search" size="60px" >
+        <input required list="artist" name="search" size="60px" >
         <datalist id="artist">
             {{range .}}
           <option value="{{.Name}}">

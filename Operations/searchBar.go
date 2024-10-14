@@ -9,6 +9,11 @@ import (
 
 func SearchBar(w http.ResponseWriter, r *http.Request) {
 	search := strings.ToLower(r.FormValue("search"))
+	if len(search) == 0 {
+		w.WriteHeader(http.StatusBadRequest)
+		http.ServeFile(w, r, "Error/400.html")
+		return
+	}
 	// fmt.Println(search)
 
 	// mi := r.FormValue("min")

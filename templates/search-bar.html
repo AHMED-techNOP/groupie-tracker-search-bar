@@ -13,7 +13,7 @@
     <form action="/searchBar" method="get">
       <div class="search">
        <!-- <input  type="search" placeholder="search..."  name="search" size=60px > -->
-       <input list="artist" name="search" size="60px" >
+       <input required list="artist" name="search" size="60px" >
        <datalist id="artist">
         {{range .}}
       <option value="{{.Name}}">
@@ -33,7 +33,8 @@
        <input type="number" id="max" name="max"  min="0" max="2024" >
        <button type="submit" > Submit </button>  -->
    
-    </div>
+       </div>
+    <a href="/">    <button> Go Home </button> </a>
   
     <div class="artist-container">
         {{range .}}
