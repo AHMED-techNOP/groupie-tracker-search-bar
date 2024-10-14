@@ -1,0 +1,112 @@
+package groupie
+
+import (
+	"fmt"
+	"net/http"
+	"strconv"
+	"strings"
+	"text/template"
+)
+
+func SearchBar(w http.ResponseWriter, r *http.Request) {
+	search := strings.ToLower(r.FormValue("search"))
+
+	mi := r.FormValue("min")
+	ma := r.FormValue("max")
+
+	min, err := strconv.Atoi(mi)
+	if err != nil {
+		w.WriteHeader(http.StatusBadRequest)
+		http.ServeFile(w, r, "Error/400.html")
+		return
+	}
+	max, err := strconv.Atoi(ma)
+	if err != nil {
+		w.WriteHeader(http.StatusBadRequest)
+		http.ServeFile(w, r, "Error/400.html")
+		return
+	}
+
+	artist, err := FetchArtists()
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		http.ServeFile(w, r, "Error/500.html")
+		return
+	}
+
+	locations, err := FetchLocations()
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		http.ServeFile(w, r, "Error/500.html")
+		return
+	}
+
+	var NewArt []Artist
+	found := map[int]bool{}
+	for _, artist := range artist {
+		if strings.Contains(strings.ToLower(artist.Name), search) {
+			NewArt = append(NewArt, artist)
+			found[artist.ID] = true
+		}
+	}
+
+	for _, artist := range artist {
+		for _, Members := range artist.Members {
+			if strings.Contains(strings.ToLower(Members), search) {
+				if !found[artist.ID] {
+					NewArt = append(NewArt, artist)
+					found[artist.ID] = true
+				}
+			}
+		}
+	}
+	for _, artist := range artist {
+		if strings.Contains(fmt.Sprintf("%v", artist.CreationDate), search) {
+			if !found[artist.ID] {
+				NewArt = append(NewArt, artist)
+				found[artist.ID] = true
+			}
+		}
+	}
+	for _, artist := range artist {
+		if strings.Contains(strings.ToLower(artist.FirstAlbum), search) {
+			if !found[artist.ID] {
+				NewArt = append(NewArt, artist)
+				found[artist.ID] = true
+			}
+		}
+	}
+
+	for _, artist := range artist {
+		for _, location := range locations {
+			for _, loc := range location.Locations {
+				if strings.Contains(strings.ToLower(loc), search) {
+					if !found[artist.ID] {
+						NewArt = append(NewArt, artist)
+						found[artist.ID] = true
+					}
+				}
+			}
+		}
+	}
+
+	
+
+
+
+
+
+	tmpl, err := template.ParseFiles("templates/search-bar.html")
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		http.ServeFile(w, r, "Error/500.html")
+		return
+	}
+	err = tmpl.Execute(w, NewArt)
+	if err != nil {
+		fmt.Println(err)
+		w.WriteHeader(http.StatusInternalServerError)
+		http.ServeFile(w, r, "Error/500.html")
+		return
+	}
+}
