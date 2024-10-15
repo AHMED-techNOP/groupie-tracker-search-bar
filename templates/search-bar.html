@@ -15,7 +15,7 @@
        <!-- <input  type="search" placeholder="search..."  name="search" size=60px > -->
        <input required list="artist" name="search" size="60px" >
        <datalist id="artist">
-        {{range .}}
+        {{range .Artists}}
       <option value="{{.Name}}">
         {{range .Members}}
         <option value="{{.}}">
@@ -38,7 +38,7 @@
     <a href="/">    <button> Go Home </button> </a>
   </div>
     <div class="artist-container">
-        {{range .}}
+        {{range .Nart}}
             <div class="artist-card">
                 <a href="/Artist/{{.ID}}">
                     <img src="{{.Image}}" alt="{{.Name}}" >

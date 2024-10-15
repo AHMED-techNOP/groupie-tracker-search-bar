@@ -7,6 +7,11 @@ import (
 	"text/template"
 )
 
+type Art struct{
+	Artists []Artist
+	Nart []Artist
+}
+
 func SearchBar(w http.ResponseWriter, r *http.Request) {
 	search := strings.ToLower(r.FormValue("search"))
 	if len(search) == 0 {
@@ -110,7 +115,14 @@ func SearchBar(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "Error/500.html")
 		return
 	}
-	err = tmpl.Execute(w, NewArt)
+
+	data := Art{
+		Artists: artist,
+		Nart: NewArt,
+	}
+
+	err = tmpl.Execute(w, data)
+
 	if err != nil {
 		fmt.Println(err)
 		w.WriteHeader(http.StatusInternalServerError)
