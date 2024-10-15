@@ -17,6 +17,7 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 
 	if r.URL.Path != "/" {
 		w.WriteHeader(http.StatusNotFound)
+		http.ServeFile(w, r, "Error/404.html")
 		return
 	}
 

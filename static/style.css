@@ -1,5 +1,5 @@
 body {
-    font-family: 'Dancing Script';
+    font-family: "Josefin Sans", sans-serif;
     background: url('https://camo.githubusercontent.com/78f6c405d9bd82fa7a69372bfc74e88e945cd051c5dff62f9bf8e4c50e3848cb/68747470733a2f2f63646e2d696d616765732d312e6d656469756d2e636f6d2f6669742f742f313630302f3438302f312a6574444a735a4957663736736231505f6c365a5733772e676966');
     /* background: url('https://github.com/AHMED-techNOP/my-images-repo/blob/main/mw85a.gif?raw=true'); */
     background-color: #000000;
@@ -12,6 +12,7 @@ h1 {
     font-size: 50px;
 }
 .artist-container {
+    margin-top: 30px;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 8px;
@@ -45,3 +46,25 @@ h1 {
     text-align: center;
     margin: 20px;
 }
+.button {
+    text-align: center;
+}
+button{
+    padding: 8px 20px;
+    background-color: #286cff;
+    color: white;
+    /* text-decoration: none; */
+    border-radius: 5px;
+    border: none;
+    margin-left: 20px;
+}
+button:hover {
+    background-color: #003366;
+}
+
+input {
+    border-radius: 50px;
+    border: none;
+    font-size: large;
+}
+

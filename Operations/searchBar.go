@@ -104,8 +104,6 @@ func SearchBar(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	fmt.Println(len(NewArt))
-
 	tmpl, err := template.ParseFiles("templates/search-bar.html")
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
