@@ -10,6 +10,7 @@ import (
 type Art struct{
 	Artists []Artist
 	Nart []Artist
+	Location []Location
 }
 
 func SearchBar(w http.ResponseWriter, r *http.Request) {
@@ -119,6 +120,7 @@ func SearchBar(w http.ResponseWriter, r *http.Request) {
 	data := Art{
 		Artists: artist,
 		Nart: NewArt,
+		Location: locations,
 	}
 
 	err = tmpl.Execute(w, data)

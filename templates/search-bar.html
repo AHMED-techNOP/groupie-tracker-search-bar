@@ -23,6 +23,11 @@
             <option value="{{.CreationDate}}">
                 <option value="{{.FirstAlbum}}">
     {{end}}
+    {{range .Location}}
+    {{range .Locations}}
+    <option value="{{.}}">
+        {{end}}
+        {{end}} 
         </datalist>
     <button type="submit" > Submit </button>
     </form>
