@@ -8,93 +8,82 @@ import (
 
 var (
 	LocationURL = "https://groupietrackers.herokuapp.com/api/locations"
-	ArtistURL = "https://groupietrackers.herokuapp.com/api/artists"
-	DatesURL =  "https://groupietrackers.herokuapp.com/api/dates"
+	ArtistURL   = "https://groupietrackers.herokuapp.com/api/artists"
+	DatesURL    = "https://groupietrackers.herokuapp.com/api/dates"
 	RelationURL = "https://groupietrackers.herokuapp.com/api/relation"
 )
 
-func FetchArtists() ([]Artist, error) {
-	resp, err := http.Get(ArtistURL)
-	if err != nil {
-		return nil, err
-	}
-
-	defer resp.Body.Close()
-
-	body, err := io.ReadAll(resp.Body)
-	if err != nil {
-		return nil, err
-	}
-	var artists []Artist
-	err = json.Unmarshal(body, &artists)
-	if err != nil {
-		return nil, err
-	}
-	return artists, nil
-}
-
-func FetchLocations() ([]Location, error) {
-	resp, err := http.Get(LocationURL)
-	if err != nil {
-		return nil, err
-	}
-
-	defer resp.Body.Close()
-
-	body, err := io.ReadAll(resp.Body)
-	if err != nil {
-		return nil, err
-	}
-	var data struct {
+var (
+	artists []Artist
+	Loca    struct {
 		Index []Location `json:"index"`
 	}
-	err = json.Unmarshal(body, &data)
-	if err != nil {
-		return nil, err
-	}
-	return data.Index, nil
-}
-
-func FetchDates() ([]Date, error) {
-	resp, err := http.Get(DatesURL)
-	if err != nil {
-		return nil, err
-	}
-
-	defer resp.Body.Close()
-
-	body, err := io.ReadAll(resp.Body)
-	if err != nil {
-		return nil, err
-	}
-	var data struct {
+	Dates struct {
 		Index []Date `json:"index"`
 	}
-	err = json.Unmarshal(body, &data)
-	if err != nil {
-		return nil, err
-	} 
-	return data.Index, nil
-}
+	Rela struct {
+		Index []Relation `json:"index"`
+	}
+)
 
-func FetchRelations() ([]Relation, error) {
-	resp, err := http.Get(RelationURL)
+func Fetch(pattern string) ([]Artist, []Location, []Date, []Relation, error) {
+	var artist []Artist
+	var location []Location
+	var date []Date
+	var relation []Relation
+
+	url := ""
+
+	if pattern == "artist" {
+		url = ArtistURL
+	} else if pattern == "location" {
+		url = LocationURL
+	} else if pattern == "dates" {
+		url = DatesURL
+	} else if pattern == "relation" {
+		url = RelationURL
+	}
+
+	resp, err := http.Get(url)
 	if err != nil {
-		return nil, err
+		return nil, nil, nil, nil, err
 	}
 
 	defer resp.Body.Close()
 
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
-		return nil, err
+		return nil, nil, nil, nil, err
 	}
-	var data struct {
-		Index []Relation `json:"index"`
+
+	if pattern == "artist" {
+		err = json.Unmarshal(body, &artists)
+		if err != nil {
+			return nil, nil, nil, nil, err
+		}
+		artist = artists
+
+	} else if pattern == "location" {
+		err = json.Unmarshal(body, &Loca)
+		if err != nil {
+			return nil, nil, nil, nil, err
+		}
+		location = Loca.Index
+
+	} else if pattern == "dates" {
+		err = json.Unmarshal(body, &Dates)
+		if err != nil {
+			return nil, nil, nil, nil, err
+		}
+		date = Dates.Index
+
+	} else if pattern == "relation" {
+		err = json.Unmarshal(body, &Rela)
+		if err != nil {
+			return nil, nil, nil, nil, err
+		}
+		relation = Rela.Index
+
 	}
-	err = json.Unmarshal(body, &data)
-	if err != nil {
-		return nil, err
-	}
-	return data.Index, nil
+	return artist, location, date, relation, nil
 }

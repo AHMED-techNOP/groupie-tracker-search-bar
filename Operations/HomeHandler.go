@@ -6,6 +6,11 @@ import (
 	"text/template"
 )
 
+type data struct {
+	Artist   []Artist
+	Location []Location
+}
+
 func HomeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != "GET" {
 		w.WriteHeader(http.StatusMethodNotAllowed)
@@ -19,14 +24,13 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	artists, err := FetchArtists()
+	artists, _, _, _, err := Fetch("artist")
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 		http.ServeFile(w, r, "Error/500.html")
 		return
 	}
-
-	Locations, err := FetchLocations()
+	_, locations, _, _, err := Fetch("location")
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 		http.ServeFile(w, r, "Error/500.html")
@@ -41,15 +45,10 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	
-	 data := struct{
-		Artist []Artist
-		Location []Location
-	}{
-		Artist: artists,
-		Location: Locations,
+	data := data{
+		Artist:   artists,
+		Location: locations,
 	}
-
 
 	err = tmpl.Execute(w, data)
 	if err != nil {

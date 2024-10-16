@@ -12,43 +12,34 @@ func ArtistDetailHandler(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "Error/405.html")
 		return
 	}
-	// Extract artist ID from URL
-	// artistID := r.URL.Query().Get("id")
+
 	artistID := r.PathValue("id")
 
-	// id, err := strconv.Atoi(artistID)
-	// if err != nil {
-	// 	w.WriteHeader(http.StatusBadRequest)
-	// 	http.ServeFile(w, r, "Error/400.html")
-	// 	return
-	// }
-
-	artists, err := FetchArtists()
+	artists, _, _, _, err := Fetch("artist")
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 		http.ServeFile(w, r, "Error/500.html")
 		return
 	}
-	locations, err := FetchLocations()
+	_, locations, _, _, err := Fetch("location")
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 		http.ServeFile(w, r, "Error/500.html")
 		return
 	}
-	dates, err := FetchDates()
+	_, _, dates, _, err := Fetch("dates")
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 		http.ServeFile(w, r, "Error/500.html")
 		return
 	}
-	relations, err := FetchRelations()
+	_, _, _, relations, err := Fetch("relation")
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 		http.ServeFile(w, r, "Error/500.html")
 		return
 	}
 
-	// Find the selected artist by ID
 	found := false
 	var selectedArtist Artist
 	for _, artist := range artists {

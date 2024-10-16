@@ -7,9 +7,8 @@ import (
 	"text/template"
 )
 
-type Art struct{
-	Artists []Artist
-	Nart []Artist
+type Art struct {
+	Nart     []Artist
 	Location []Location
 }
 
@@ -20,32 +19,14 @@ func SearchBar(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "Error/400.html")
 		return
 	}
-	// fmt.Println(search)
 
-	// mi := r.FormValue("min")
-	// ma := r.FormValue("max")
-
-	// min, err := strconv.Atoi(mi)
-	// if err != nil {
-	// 	w.WriteHeader(http.StatusBadRequest)
-	// 	http.ServeFile(w, r, "Error/400.html")
-	// 	return
-	// }
-	// max, err := strconv.Atoi(ma)
-	// if err != nil {
-	// 	w.WriteHeader(http.StatusBadRequest)
-	// 	http.ServeFile(w, r, "Error/400.html")
-	// 	return
-	// }
-
-	artist, err := FetchArtists()
+	artists, _, _, _, err := Fetch("artist")
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 		http.ServeFile(w, r, "Error/500.html")
 		return
 	}
-
-	locations, err := FetchLocations()
+	_, locations, _, _, err := Fetch("location")
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 		http.ServeFile(w, r, "Error/500.html")
@@ -55,14 +36,14 @@ func SearchBar(w http.ResponseWriter, r *http.Request) {
 	var NewArt []Artist
 
 	found := map[int]bool{}
-	for _, artist := range artist {
+	for _, artist := range artists {
 		if strings.Contains(strings.ToLower(artist.Name), search) {
 			NewArt = append(NewArt, artist)
 			found[artist.ID] = true
 		}
 	}
 
-	for _, artist := range artist {
+	for _, artist := range artists {
 		for _, Members := range artist.Members {
 			if strings.Contains(strings.ToLower(Members), search) {
 				if !found[artist.ID] {
@@ -73,7 +54,7 @@ func SearchBar(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	for _, artist := range artist {
+	for _, artist := range artists {
 		if strings.Contains(fmt.Sprintf("%v", artist.CreationDate), search) {
 			if !found[artist.ID] {
 				NewArt = append(NewArt, artist)
@@ -82,7 +63,7 @@ func SearchBar(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	for _, artist := range artist {
+	for _, artist := range artists {
 		if strings.Contains(strings.ToLower(artist.FirstAlbum), search) {
 			if !found[artist.ID] {
 				NewArt = append(NewArt, artist)
@@ -91,7 +72,7 @@ func SearchBar(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	for _, artist := range artist {
+	for _, artist := range artists {
 		for _, location := range locations {
 			for _, loc := range location.Locations {
 				if strings.Contains(strings.ToLower(loc), search) {
@@ -118,13 +99,11 @@ func SearchBar(w http.ResponseWriter, r *http.Request) {
 	}
 
 	data := Art{
-		Artists: artist,
-		Nart: NewArt,
+		Nart:     NewArt,
 		Location: locations,
 	}
 
 	err = tmpl.Execute(w, data)
-
 	if err != nil {
 		fmt.Println(err)
 		w.WriteHeader(http.StatusInternalServerError)
