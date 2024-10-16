@@ -3,7 +3,6 @@ package groupie
 import (
 	"net/http"
 	"os"
-	"strings"
 )
 
 func StaticHandler(w http.ResponseWriter, r *http.Request) {
@@ -13,7 +12,7 @@ func StaticHandler(w http.ResponseWriter, r *http.Request) {
 		ServeErrorPage(w, r, 404)
 		return
 	}
-	if strings.HasSuffix(r.URL.Path, "/") {
+	if r.URL.Path == "/static/" {
 		ServeErrorPage(w, r, 403)
 		return
 	}

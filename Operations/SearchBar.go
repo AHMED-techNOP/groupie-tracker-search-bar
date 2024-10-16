@@ -8,9 +8,7 @@ import (
 )
 
 type Art struct {
-	
-	Nart     []Artist
-	
+	Nart []Artist
 }
 
 func SearchBar(w http.ResponseWriter, r *http.Request) {
@@ -20,13 +18,13 @@ func SearchBar(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	artist,_,_,_, err := Fetch("artist")
+	artist, _, _, _, err := Fetch("artist")
 	if err != nil {
 		ServeErrorPage(w, r, 500)
 		return
 	}
 
-	_,locations,_,_, err := Fetch("location")
+	_, locations, _, _, err := Fetch("location")
 	if err != nil {
 		ServeErrorPage(w, r, 500)
 		return
@@ -72,8 +70,6 @@ func SearchBar(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-
-
 	if len(NewArt) == 0 {
 		ServeErrorPage(w, r, 404)
 		return
@@ -86,14 +82,11 @@ func SearchBar(w http.ResponseWriter, r *http.Request) {
 	}
 
 	data := Art{
-	
-		Nart:     NewArt,
-		
+		Nart: NewArt,
 	}
 
 	err = tmpl.Execute(w, data)
 	if err != nil {
-		fmt.Println(err)
 		ServeErrorPage(w, r, 500)
 		return
 	}

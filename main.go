@@ -9,8 +9,8 @@ import (
 )
 
 func main() {
-	http.HandleFunc("/", x.HomeHandler)               // Main page showing images & names
-	http.HandleFunc("/Artist/{id}", x.ArtistDetailHandler) // Artist detail page
+	http.HandleFunc("/", x.HomeHandler)               
+	http.HandleFunc("/Artist/{id}", x.ArtistDetailHandler)
 	http.HandleFunc("/searchBar", x.SearchBar)
 	http.HandleFunc("/static/", x.StaticHandler)
 	fmt.Println("http://localhost:8080")
