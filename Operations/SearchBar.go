@@ -8,6 +8,7 @@ import (
 )
 
 type Art struct {
+	Artists  []Artist
 	Nart     []Artist
 	Location []Location
 }
@@ -15,35 +16,30 @@ type Art struct {
 func SearchBar(w http.ResponseWriter, r *http.Request) {
 	search := strings.ToLower(r.FormValue("search"))
 	if len(search) == 0 {
-		w.WriteHeader(http.StatusBadRequest)
-		http.ServeFile(w, r, "Error/400.html")
+		ServeErrorPage(w, r, 400)
 		return
 	}
 
-	artists, _, _, _, err := Fetch("artist")
+	artist,_,_,_, err := Fetch("artist")
 	if err != nil {
-		w.WriteHeader(http.StatusInternalServerError)
-		http.ServeFile(w, r, "Error/500.html")
+		ServeErrorPage(w, r, 500)
 		return
 	}
-	_, locations, _, _, err := Fetch("location")
+
+	_,locations,_,_, err := Fetch("location")
 	if err != nil {
-		w.WriteHeader(http.StatusInternalServerError)
-		http.ServeFile(w, r, "Error/500.html")
+		ServeErrorPage(w, r, 500)
 		return
 	}
 
 	var NewArt []Artist
 
 	found := map[int]bool{}
-	for _, artist := range artists {
+	for _, artist := range artist {
 		if strings.Contains(strings.ToLower(artist.Name), search) {
 			NewArt = append(NewArt, artist)
 			found[artist.ID] = true
 		}
-	}
-
-	for _, artist := range artists {
 		for _, Members := range artist.Members {
 			if strings.Contains(strings.ToLower(Members), search) {
 				if !found[artist.ID] {
@@ -52,27 +48,18 @@ func SearchBar(w http.ResponseWriter, r *http.Request) {
 				}
 			}
 		}
-	}
-
-	for _, artist := range artists {
 		if strings.Contains(fmt.Sprintf("%v", artist.CreationDate), search) {
 			if !found[artist.ID] {
 				NewArt = append(NewArt, artist)
 				found[artist.ID] = true
 			}
 		}
-	}
-
-	for _, artist := range artists {
 		if strings.Contains(strings.ToLower(artist.FirstAlbum), search) {
 			if !found[artist.ID] {
 				NewArt = append(NewArt, artist)
 				found[artist.ID] = true
 			}
 		}
-	}
-
-	for _, artist := range artists {
 		for _, location := range locations {
 			for _, loc := range location.Locations {
 				if strings.Contains(strings.ToLower(loc), search) {
@@ -85,20 +72,21 @@ func SearchBar(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
+
+
 	if len(NewArt) == 0 {
-		w.WriteHeader(http.StatusNotFound)
-		http.ServeFile(w, r, "Error/404.html")
+		ServeErrorPage(w, r, 404)
 		return
 	}
 
 	tmpl, err := template.ParseFiles("templates/search-bar.html")
 	if err != nil {
-		w.WriteHeader(http.StatusInternalServerError)
-		http.ServeFile(w, r, "Error/500.html")
+		ServeErrorPage(w, r, 500)
 		return
 	}
 
 	data := Art{
+		Artists:  artist,
 		Nart:     NewArt,
 		Location: locations,
 	}
@@ -106,8 +94,7 @@ func SearchBar(w http.ResponseWriter, r *http.Request) {
 	err = tmpl.Execute(w, data)
 	if err != nil {
 		fmt.Println(err)
-		w.WriteHeader(http.StatusInternalServerError)
-		http.ServeFile(w, r, "Error/500.html")
+		ServeErrorPage(w, r, 500)
 		return
 	}
 }

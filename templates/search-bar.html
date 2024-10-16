@@ -10,15 +10,13 @@
 </head>
 <body>
     <h1>A R T I S T S</h1>
- 
-       </div>
        <div class="button">
     <a href="/">    <button> Go Home </button> </a>
   </div>
     <div class="artist-container">
         {{range .Nart}}
             <div class="artist-card">
-                <a href="/Artist/{{.ID}}">
+                <a href="/Artist?={{.ID}}">
                     <img src="{{.Image}}" alt="{{.Name}}" >
                 </a>
                 <p ><strong>{{.Name}}</strong></p>

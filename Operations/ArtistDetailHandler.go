@@ -6,40 +6,44 @@ import (
 	"text/template"
 )
 
+type ArtistDetailPageData struct {
+	Artist    Artist
+	Locations []string
+	Dates     []string
+	Relations map[string][]string
+}
+
 func ArtistDetailHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != "GET" {
-		w.WriteHeader(http.StatusMethodNotAllowed)
-		http.ServeFile(w, r, "Error/405.html")
+		ServeErrorPage(w, r, 405)
 		return
 	}
 
 	artistID := r.PathValue("id")
 
-	artists, _, _, _, err := Fetch("artist")
+	artists,_,_,_, err := Fetch("artist")
 	if err != nil {
-		w.WriteHeader(http.StatusInternalServerError)
-		http.ServeFile(w, r, "Error/500.html")
-		return
-	}
-	_, locations, _, _, err := Fetch("location")
-	if err != nil {
-		w.WriteHeader(http.StatusInternalServerError)
-		http.ServeFile(w, r, "Error/500.html")
-		return
-	}
-	_, _, dates, _, err := Fetch("dates")
-	if err != nil {
-		w.WriteHeader(http.StatusInternalServerError)
-		http.ServeFile(w, r, "Error/500.html")
-		return
-	}
-	_, _, _, relations, err := Fetch("relation")
-	if err != nil {
-		w.WriteHeader(http.StatusInternalServerError)
-		http.ServeFile(w, r, "Error/500.html")
+		ServeErrorPage(w, r, 500)
 		return
 	}
 
+	_,locations,_,_, err := Fetch("location")
+	if err != nil {
+		ServeErrorPage(w, r, 500)
+		return
+	}
+	_,_,dates, _,err := Fetch("dates")
+	if err != nil {
+		ServeErrorPage(w, r, 500)
+		return
+	}
+	_,_,_,relations, err := Fetch("relation")
+	if err != nil {
+		ServeErrorPage(w, r, 500)
+		return
+	}
+
+	// Find the selected artist by ID
 	found := false
 	var selectedArtist Artist
 	for _, artist := range artists {
@@ -52,8 +56,7 @@ func ArtistDetailHandler(w http.ResponseWriter, r *http.Request) {
 
 	// If no artist is found
 	if !found {
-		w.WriteHeader(http.StatusNotFound)
-		http.ServeFile(w, r, "Error/404.html")
+		ServeErrorPage(w, r, 404)
 		return
 	}
 
@@ -95,14 +98,12 @@ func ArtistDetailHandler(w http.ResponseWriter, r *http.Request) {
 	// Parse and render the artist details template
 	tmpl, err := template.ParseFiles("templates/artist_detail.html")
 	if err != nil {
-		w.WriteHeader(http.StatusInternalServerError)
-		http.ServeFile(w, r, "Error/500.html")
+		ServeErrorPage(w, r, 500)
 		return
 	}
 	err = tmpl.Execute(w, data)
 	if err != nil {
-		w.WriteHeader(http.StatusInternalServerError)
-		http.ServeFile(w, r, "Error/500.html")
+		ServeErrorPage(w, r, 500)
 		return
 	}
 }

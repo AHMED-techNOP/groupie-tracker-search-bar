@@ -6,7 +6,6 @@
     <title>Artists</title>
     <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/style.css">
-
 </head>
 <body>
     <h1>A R T I S T S</h1>
@@ -15,7 +14,7 @@
         <!-- <input  type="search" placeholder="search..." name="search" size=60px > -->
         <input required list="artist" name="search" size="60px" >
         <datalist id="artist">
-            {{range .Artist}}
+            {{range .Artists}}
           <option value="{{.Name}}">
             {{range .Members}}
             <option value="{{.}}">
@@ -23,11 +22,11 @@
                 <option value="{{.CreationDate}}">
                     <option value="{{.FirstAlbum}}">
         {{end}}
-        {{range .Location}}
+
         {{range .Locations}}
         <option value="{{.}}">
             {{end}}
-            {{end}} 
+        
         </datalist>
        
         <button type="submit" > Submit </button>
@@ -40,7 +39,7 @@
      </div>
    
     <div class="artist-container">
-        {{range .Artist}}
+        {{range .Artists}}
             <div class="artist-card">
                 <a href="/Artist/{{.ID}}">
                     <img src="{{.Image}}" alt="{{.Name}}" >

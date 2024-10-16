@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>404 Page Not Found</title>
     <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+
+    <title>{{.Title}}</title>
     <link rel="stylesheet" href="/static/styleError.css">
 </head>
 <body>
     <div class="error-container">
-        <h1>404</h1>
+        <h1>{{.Code}}</h1>
         <br>
-        <p>Oops! Page Not Found</p>
+        <p>{{.Message}}</p>
         <br>
         <a href="/">Go Back Home</a>
     </div>
