@@ -13,7 +13,7 @@ type Art struct {
 
 func SearchBar(w http.ResponseWriter, r *http.Request) {
 	search := strings.ToLower(r.FormValue("search"))
-	if len(search) == 0 {
+	if len(search) == 0 ||  len(search) >= 41 {
 		ServeErrorPage(w, r, 400)
 		return
 	}
